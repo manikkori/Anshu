@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-export default function Loader({ onComplete }) {
+export default function Loader({ onRevealStart, onComplete }) {
   const rootRef = useRef(null);
   const topPanelRef = useRef(null);
   const bottomPanelRef = useRef(null);
@@ -17,66 +17,67 @@ export default function Loader({ onComplete }) {
       },
     });
 
-    // Crisp 0.7s entrance + progress + velvet split curtain transition
+    // Smooth ~1.0s loading progress followed by an unhurried velvet curtain reveal
     tl.fromTo(
       innerRef.current,
-      { opacity: 0, y: 14, scale: 0.96 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'power3.out' },
+      { opacity: 0, y: 16, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out' },
       0
     )
       .to(
         counter,
         {
           val: 100,
-          duration: 0.56,
+          duration: 0.86,
           ease: 'power2.inOut',
           onUpdate: () => setPct(Math.round(counter.val)),
         },
-        0.04
+        0.08
       )
       .to(
         fillRef.current,
         {
           width: '100%',
-          duration: 0.56,
+          duration: 0.86,
           ease: 'power2.inOut',
         },
-        0.04
+        0.08
       )
       .to(
         innerRef.current,
         {
           opacity: 0,
-          y: -14,
+          y: -18,
           scale: 1.03,
-          duration: 0.16,
-          ease: 'power2.in',
+          duration: 0.28,
+          ease: 'power2.inOut',
         },
-        0.58
+        0.92
       )
+      .call(() => onRevealStart?.(), null, 1.05)
       .to(
         topPanelRef.current,
         {
           yPercent: -102,
-          duration: 0.42,
+          duration: 0.72,
           ease: 'power4.inOut',
         },
-        0.64
+        1.02
       )
       .to(
         bottomPanelRef.current,
         {
           yPercent: 102,
-          duration: 0.42,
+          duration: 0.72,
           ease: 'power4.inOut',
         },
-        0.64
+        1.02
       );
 
     return () => {
       tl.kill();
     };
-  }, [onComplete]);
+  }, [onRevealStart, onComplete]);
 
   return (
     <div ref={rootRef} className="loader-root" aria-hidden="true">
@@ -88,7 +89,6 @@ export default function Loader({ onComplete }) {
           <span className="loader-letters">
             AY<span className="loader-dot">.</span>
           </span>
-          <span className="loader-script">2026</span>
         </div>
 
         <div className="loader-bar-wrap">

@@ -3,13 +3,16 @@ export const PROFILE = {
   firstName: 'Anshu',
   role: 'Graphic Designer',
   location: 'India',
-  year: '2026',
-  tagline: 'Made with curiosity, creativity, and way too many pixels.',
+  footerYear: '2026',
+  taglineLine1: 'Made with curiosity, creativity,',
+  taglineLine2: 'and way too many pixels.',
   email: 'anshuart39@gmail.com',
   phoneDisplay: '+91 7607639931',
   phoneHref: 'https://wa.me/917607639931',
   behanceLabel: 'behance.net/anshuart',
   behanceUrl: 'https://www.behance.net/anshuart',
+  instagramHandle: '@ash.studi00',
+  instagramUrl: 'https://www.instagram.com/ash.studi00/',
   education: [
     {
       title: 'Bachelor of Fine Arts',
@@ -35,13 +38,44 @@ export const PROFILE = {
     },
   ],
   tools: [
-    { code: 'Ps', name: 'Photoshop', cls: 'tool-icon--ps', bg: '#001e36', fg: '#31a8ff', border: 'rgba(49,168,255,0.4)' },
-    { code: 'Ai', name: 'Illustrator', cls: 'tool-icon--ai', bg: '#330000', fg: '#ff9a00', border: 'rgba(255,154,0,0.4)' },
-    { code: 'Fg', name: 'Figma', cls: 'tool-icon--fg', bg: '#1e1e1e', fg: '#f5f5f5', border: 'rgba(255,255,255,0.24)' },
-    { code: 'Cd', name: 'CorelDRAW', cls: 'tool-icon--cd', bg: '#1c3b09', fg: '#85d943', border: 'rgba(133,217,67,0.4)' },
+    { name: 'Photoshop', icon: '/images/icons/photoshop.svg', alt: 'Adobe Photoshop logo' },
+    { name: 'Illustrator', icon: '/images/icons/illustrator.svg', alt: 'Adobe Illustrator logo' },
+    { name: 'Figma', icon: '/images/icons/figma-badge.svg', alt: 'Figma logo' },
+    { name: 'CorelDRAW', icon: '/images/icons/coreldraw-x7.webp', alt: 'CorelDRAW X7 logo' },
+  ],
+  contacts: [
+    {
+      label: 'behance.net/anshuart',
+      href: 'https://www.behance.net/anshuart',
+      icon: '/images/icons/behance.svg',
+      alt: 'Behance logo',
+      external: true,
+    },
+    {
+      label: '@ash.studi00',
+      href: 'https://www.instagram.com/ash.studi00/',
+      icon: '/images/icons/instagram.svg',
+      alt: 'Instagram logo',
+      external: true,
+    },
+    {
+      label: 'anshuart39@gmail.com',
+      href: 'mailto:anshuart39@gmail.com',
+      icon: '/images/icons/gmail.svg',
+      alt: 'Gmail logo',
+      external: false,
+    },
+    {
+      label: '+91 7607639931',
+      href: 'https://wa.me/917607639931',
+      icon: '/images/icons/whatsapp.svg',
+      alt: 'WhatsApp logo',
+      external: true,
+    },
   ],
 };
 
+// Ordered to mirror the original Behance cover capsule 2x5 poster collage
 export const CAPSULE_IMAGES = [
   '/images/poster-y2k-iconic.webp',
   '/images/poster-car-mclaren.webp',

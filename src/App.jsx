@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { ArrowUpRight, Check, Copy, Mail, MessageCircle, ExternalLink } from 'lucide-react';
+import { Check, Copy, ExternalLink } from 'lucide-react';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
 import Lightbox from './components/Lightbox';
@@ -21,20 +21,9 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-function FigmaMark({ size = 20 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 38 57" fill="none" aria-hidden="true">
-      <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE" />
-      <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83" />
-      <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262" />
-      <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E" />
-      <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF" />
-    </svg>
-  );
-}
-
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
+  const [revealStarted, setRevealStarted] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
   const [activePosterCat, setActivePosterCat] = useState('all');
   const [copied, setCopied] = useState(false);
   const [lightbox, setLightbox] = useState({ items: [], index: null });
@@ -111,57 +100,60 @@ export default function App() {
     }
   }, []);
 
-  // Hero entrance + ScrollTrigger reveals (runs after loader finishes for crisp transition)
+  // Unhurried hero entrance + ScrollTrigger reveals (starts smoothly as curtain lifts)
   useEffect(() => {
-    if (!loaded) return;
+    if (!revealStarted) return;
 
     const ctx = gsap.context(() => {
-      // Hero cute spring-in entrance
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const isMobile = window.matchMedia('(max-width: 680px)').matches;
+      const scope = isMobile ? '.hero-mobile-only' : '.hero-desktop-only';
+
+      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       heroTl
-        .from('.hero-letter', {
-          y: 72,
+        .from(`${scope} .hero-glyph-anim`, {
+          y: 54,
           opacity: 0,
-          rotateX: -35,
-          duration: 0.72,
-          stagger: 0.042,
+          duration: 1.15,
+          stagger: 0.085,
         })
         .from(
-          '.hero-capsule',
+          `${scope} .hero-capsule-anim`,
           {
-            scale: 0.76,
+            scale: 0.86,
             opacity: 0,
-            duration: 0.68,
-            ease: 'back.out(1.6)',
+            y: 24,
+            duration: 1.0,
+            ease: 'power3.out',
           },
-          '-=0.45'
+          '-=0.72'
         )
         .from(
-          '.hero-meta-anim',
+          [`${scope} .hero-meta-anim`, '.hero-scroll-hint'],
           {
             y: 18,
             opacity: 0,
-            duration: 0.55,
-            stagger: 0.08,
+            duration: 0.85,
+            stagger: 0.12,
           },
-          '-=0.42'
+          '-=0.68'
         );
 
-      // Gentle ambient float on hero capsule
-      gsap.to('.hero-capsule', {
-        y: -8,
-        duration: 2.8,
+      // Gentle ambient float on visible capsule grid
+      gsap.to(`${scope} .hero-capsule-anim`, {
+        y: -7,
+        duration: 3.4,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
+        delay: 1.2,
       });
 
       // Scroll-driven reveal blocks
       gsap.utils.toArray('.reveal-block').forEach((el) => {
         gsap.from(el, {
-          y: 38,
+          y: 42,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.96,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: el,
@@ -176,10 +168,10 @@ export default function App() {
         const children = group.querySelectorAll('.stagger-item');
         if (!children.length) return;
         gsap.from(children, {
-          y: 30,
+          y: 34,
           opacity: 0,
-          duration: 0.68,
-          stagger: 0.085,
+          duration: 0.84,
+          stagger: 0.11,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: group,
@@ -205,103 +197,199 @@ export default function App() {
 
     ScrollTrigger.refresh();
     return () => ctx.revert();
-  }, [loaded]);
+  }, [revealStarted]);
 
-  // Cute re-entry animation when filtering posters
+  // Smooth re-entry animation when filtering posters
   useEffect(() => {
-    if (!loaded || !posterGridRef.current) return;
+    if (!revealStarted || !posterGridRef.current) return;
     const cards = posterGridRef.current.querySelectorAll('.poster-card');
     gsap.fromTo(
       cards,
       { y: 20, opacity: 0, scale: 0.96 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.42, stagger: 0.032, ease: 'power3.out', overwrite: 'auto' }
+      { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.04, ease: 'power3.out', overwrite: 'auto' }
     );
-  }, [activePosterCat, loaded]);
+  }, [activePosterCat, revealStarted]);
 
   return (
     <div id="top" ref={mainRef}>
-      {/* Fixed deep burgundy marbled velvet backdrop */}
+      {/* Authentic burgundy marbled damask velvet backdrop */}
       <div className="velvet-backdrop" aria-hidden="true" />
-      <div className="velvet-pattern" aria-hidden="true" />
+      <div className="velvet-damask-img" aria-hidden="true" />
       <div className="velvet-grain" aria-hidden="true" />
 
-      {/* 0.7s Animated Curtain Loader */}
-      {!loaded && <Loader onComplete={() => setLoaded(true)} />}
+      {/* ~1.0s Animated Velvet Curtain Loader with unhurried transition */}
+      {!loaderDone && (
+        <Loader
+          onRevealStart={() => setRevealStarted(true)}
+          onComplete={() => setLoaderDone(true)}
+        />
+      )}
 
-      {/* Floating Glass Navbar */}
+      {/* Editorial Theme-Matched Navbar */}
       <Navbar onNavigate={scrollToSection} />
 
       <main>
         {/* ================= HERO ================= */}
-        <section className="hero" aria-label="Introduction">
+        <section className="hero" aria-label="Portfolio 2026 cover">
           <div className="hero-bg-script" aria-hidden="true">
             Portfolio
           </div>
 
-          <div className="hero-wordmark-wrap">
-            <h1 className="hero-wordmark" aria-label="Portfolio 2026 by Anshu Yadav">
-              <span className="hero-letter">P</span>
+          {/* Desktop & Tablet Horizontal Vector Lockup (Exact Behance Cover) */}
+          <div className="hero-composition hero-desktop-only">
+            <h1 className="hero-stage" aria-label="Portfolio 2026 — Anshu Yadav, Graphic Designer">
+              <img
+                src="/images/hero/hero-p.svg"
+                alt="P"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '0.127%', top: '0%', width: '10.292%', height: '99.643%' }}
+                draggable={false}
+              />
 
-              <span className="hero-slot-red hero-letter">
-                <span className="hero-slot-meta hero-slot-meta--top">{PROFILE.year}</span>
-                <span className="hero-letter--red">O</span>
-                <span className="hero-slot-meta hero-slot-meta--bottom">
-                  Graphic
-                  <br />
-                  Designer
-                </span>
+              <span className="hero-2026 hero-meta-anim">2026</span>
+
+              <img
+                src="/images/hero/hero-o-red.svg"
+                alt="O"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '11.690%', top: '19.8%', width: '10.419%', height: '62.5%' }}
+                draggable={false}
+              />
+
+              <span className="hero-role-label hero-meta-anim">
+                Graphic
+                <br />
+                Designer
               </span>
 
-              <span className="hero-letter">R</span>
-              <span className="hero-letter">T</span>
-              <span className="hero-letter">F</span>
-              <span className="hero-letter" style={{ position: 'relative' }}>
-                O
-                <span className="hero-author-meta">
-                  Anshu
-                  <br />
-                  Yadav
-                </span>
-              </span>
-              <span className="hero-letter">L</span>
-              <span className="hero-letter">I</span>
+              <img
+                src="/images/hero/hero-r.svg"
+                alt="R"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '23.126%', top: '0%', width: '10.419%', height: '100%' }}
+                draggable={false}
+              />
 
-              <span className="hero-vertical-tag hero-meta-anim" aria-hidden="true">
+              <img
+                src="/images/hero/hero-t.svg"
+                alt="T"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '34.435%', top: '0%', width: '10.292%', height: '100%' }}
+                draggable={false}
+              />
+
+              <img
+                src="/images/hero/hero-f.svg"
+                alt="F"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '46.00%', top: '0%', width: '10.546%', height: '100%' }}
+                draggable={false}
+              />
+
+              <span className="hero-name-label hero-meta-anim">
+                Anshu
+                <br />
+                Yadav
+              </span>
+
+              <img
+                src="/images/hero/hero-o-white.svg"
+                alt="O"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '56.544%', top: '19.8%', width: '10.292%', height: '82.5%' }}
+                draggable={false}
+              />
+
+              <img
+                src="/images/hero/hero-l.svg"
+                alt="L"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '68.869%', top: '0%', width: '9.657%', height: '100%' }}
+                draggable={false}
+              />
+
+              <span className="hero-vert-portfolio hero-meta-anim" aria-hidden="true">
                 Portfolio
               </span>
 
-              <div className="hero-capsule" aria-hidden="true">
+              <img
+                src="/images/hero/hero-i.svg"
+                alt="I"
+                className="hero-piece hero-glyph-anim"
+                style={{ left: '79.797%', top: '0%', width: '4.447%', height: '100%' }}
+                draggable={false}
+              />
+
+              {/* Real crisp HTML/CSS 2x5 poster capsule (same real assets as Table of Contents) */}
+              <div
+                className="hero-piece hero-capsule-grid hero-capsule-anim"
+                style={{ left: '85.642%', top: '-0.8%', width: '14.358%', height: '100.8%' }}
+                aria-hidden="true"
+              >
                 {CAPSULE_IMAGES.map((src, i) => (
-                  <img key={i} src={src} alt="" />
+                  <img key={i} src={src} alt="" draggable={false} />
                 ))}
               </div>
             </h1>
+
+            <p className="hero-tagline hero-meta-anim">
+              {PROFILE.taglineLine1}
+              <br />
+              {PROFILE.taglineLine2}
+            </p>
           </div>
 
-          <p className="hero-tagline hero-meta-anim">{PROFILE.tagline}</p>
+          {/* Mobile Vertical Editorial Poster Lockup (<= 680px) */}
+          <div className="hero-mobile-only" aria-label="Portfolio 2026 — Anshu Yadav">
+            <div className="hm-top-meta hero-meta-anim">
+              <span>{PROFILE.name}</span>
+              <span className="hm-dot">•</span>
+              <span>{PROFILE.footerYear}</span>
+            </div>
 
-          <div className="hero-cta-row hero-meta-anim">
-            <button
-              type="button"
-              className="pill-btn pill-btn--solid"
-              onClick={() => scrollToSection('posters')}
-            >
-              Explore Work
-              <ArrowUpRight size={16} />
-            </button>
-            <button
-              type="button"
-              className="pill-btn"
-              onClick={() => scrollToSection('contact')}
-            >
-              Get in Touch
-            </button>
+            <div className="hm-word-stack">
+              <div className="hm-row">
+                <img src="/images/hero/hero-p.svg" alt="P" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
+                <img src="/images/hero/hero-o-red.svg" alt="O" className="hm-glyph hm-glyph--red hero-glyph-anim" draggable={false} />
+                <img src="/images/hero/hero-r.svg" alt="R" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
+                <img src="/images/hero/hero-t.svg" alt="T" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
+              </div>
+
+              <div className="hm-row">
+                <img src="/images/hero/hero-f.svg" alt="F" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
+                <img src="/images/hero/hero-o-white.svg" alt="O" className="hm-glyph hm-glyph--white-o hero-glyph-anim" draggable={false} />
+                <div className="hm-l-wrap">
+                  <img src="/images/hero/hero-l.svg" alt="L" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
+                  <span className="hm-vert-tag hero-meta-anim" aria-hidden="true">Portfolio</span>
+                </div>
+                <img src="/images/hero/hero-i.svg" alt="I" className="hm-glyph hm-glyph--i hero-glyph-anim" draggable={false} />
+              </div>
+            </div>
+
+            {/* Real crisp 5x2 horizontal poster capsule */}
+            <div className="hm-capsule hero-capsule-anim" aria-hidden="true">
+              {CAPSULE_IMAGES.map((src, i) => (
+                <img key={i} src={src} alt="" draggable={false} />
+              ))}
+            </div>
+
+            <p className="hm-role hero-meta-anim">{PROFILE.role}</p>
+            <p className="hm-tagline hero-meta-anim">
+              {PROFILE.taglineLine1}
+              <br />
+              {PROFILE.taglineLine2}
+            </p>
           </div>
 
-          <div className="hero-scroll-hint hero-meta-anim" aria-hidden="true">
+          <button
+            type="button"
+            className="hero-scroll-hint hero-meta-anim"
+            onClick={() => scrollToSection('about')}
+            aria-label="Scroll to About Me"
+          >
             <span>Scroll</span>
             <div className="hero-scroll-line" />
-          </div>
+          </button>
         </section>
 
         <div className="section-divider" />
@@ -340,9 +428,7 @@ export default function App() {
                 <div className="tool-dock reveal-stagger">
                   {PROFILE.tools.map((t) => (
                     <div key={t.name} className="tool-chip stagger-item">
-                      <span className={`tool-icon ${t.cls}`}>
-                        {t.code === 'Fg' ? <FigmaMark size={16} /> : t.code}
-                      </span>
+                      <img src={t.icon} alt={t.alt} className="real-tool-icon" />
                       <span>{t.name}</span>
                     </div>
                   ))}
@@ -391,22 +477,20 @@ export default function App() {
                   <em>Contact</em>
                 </h3>
                 <div className="contact-list">
-                  <a href={PROFILE.behanceUrl} target="_blank" rel="noreferrer" className="contact-row">
-                    <span className="contact-badge contact-badge--be">Bē</span>
-                    <span>{PROFILE.behanceLabel}</span>
-                  </a>
-                  <a href={`mailto:${PROFILE.email}`} className="contact-row">
-                    <span className="contact-badge contact-badge--mail">
-                      <Mail size={18} />
-                    </span>
-                    <span>{PROFILE.email}</span>
-                  </a>
-                  <a href={PROFILE.phoneHref} target="_blank" rel="noreferrer" className="contact-row">
-                    <span className="contact-badge contact-badge--wa">
-                      <MessageCircle size={18} />
-                    </span>
-                    <span>{PROFILE.phoneDisplay}</span>
-                  </a>
+                  {PROFILE.contacts.map((c) => (
+                    <a
+                      key={c.label}
+                      href={c.href}
+                      target={c.external ? '_blank' : undefined}
+                      rel={c.external ? 'noreferrer' : undefined}
+                      className="contact-row"
+                    >
+                      <span className="real-contact-icon-wrap">
+                        <img src={c.icon} alt={c.alt} className="real-contact-icon" />
+                      </span>
+                      <span>{c.label}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
 
@@ -416,17 +500,8 @@ export default function App() {
                 </h3>
                 <div className="skills-row">
                   {PROFILE.tools.map((t) => (
-                    <div
-                      key={t.name}
-                      className="skill-square"
-                      title={t.name}
-                      style={{
-                        background: t.bg,
-                        color: t.fg,
-                        border: `1px solid ${t.border}`,
-                      }}
-                    >
-                      {t.code === 'Fg' ? <FigmaMark size={26} /> : t.code}
+                    <div key={t.name} className="skill-icon-tile" title={t.name}>
+                      <img src={t.icon} alt={t.alt} />
                     </div>
                   ))}
                 </div>
@@ -584,7 +659,6 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* 3-card lifestyle showcase */}
                 <div className="trio-showcase reveal-stagger">
                   {brand.trio.map((item, i) => (
                     <button
@@ -600,7 +674,6 @@ export default function App() {
                   ))}
                 </div>
 
-                {/* Symbol & Typography breakdown */}
                 <div className="concept-split reveal-block">
                   <div className="concept-col">
                     <span className="concept-label">{brand.symbolLabel}</span>
@@ -630,7 +703,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Moodboard Collage */}
                 <button
                   type="button"
                   className="brand-sheet reveal-block"
@@ -645,7 +717,6 @@ export default function App() {
                   <img src={brand.collageImg} alt={brand.collageAlt} loading="lazy" />
                 </button>
 
-                {/* Social Story Trio */}
                 <div className="story-row reveal-stagger">
                   {brand.stories.map((story, idx) => (
                     <button
@@ -803,8 +874,7 @@ export default function App() {
               <span className="thank-script">Thank you</span>
               <span className="thank-side-meta-top">For watching</span>
               <h2 className="thank-main">THANK YOU !</h2>
-              <span className="thank-year">{PROFILE.year}</span>
-              <span className="thank-side-meta-bottom">See you next year</span>
+              <span className="thank-year">{PROFILE.footerYear}</span>
             </div>
 
             <button
@@ -813,29 +883,39 @@ export default function App() {
               onClick={handleCopyEmail}
               title="Click to copy email address"
             >
-              {copied ? <Check size={16} color="#2bd576" /> : <Copy size={16} />}
+              {copied ? (
+                <Check size={16} color="#2bd576" />
+              ) : (
+                <img src="/images/icons/gmail.svg" alt="" style={{ width: 18, height: 18 }} />
+              )}
               <span>{copied ? 'Email copied to clipboard!' : PROFILE.email}</span>
+              {!copied && <Copy size={14} style={{ opacity: 0.6 }} />}
             </button>
 
             <div className="footer-socials">
               <a href={`mailto:${PROFILE.email}`} className="pill-btn pill-btn--solid">
-                <Mail size={16} />
+                <img src="/images/icons/gmail.svg" alt="" className="btn-brand-icon" />
                 Send an Email
               </a>
+              <a href={PROFILE.instagramUrl} target="_blank" rel="noreferrer" className="pill-btn">
+                <img src="/images/icons/instagram.svg" alt="" className="btn-brand-icon" />
+                Instagram
+              </a>
               <a href={PROFILE.phoneHref} target="_blank" rel="noreferrer" className="pill-btn">
-                <MessageCircle size={16} />
+                <img src="/images/icons/whatsapp.svg" alt="" className="btn-brand-icon" />
                 WhatsApp
               </a>
               <a href={PROFILE.behanceUrl} target="_blank" rel="noreferrer" className="pill-btn">
+                <img src="/images/icons/behance.svg" alt="" className="btn-brand-icon" />
                 Behance
-                <ExternalLink size={14} />
+                <ExternalLink size={13} />
               </a>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <span>© {PROFILE.year} {PROFILE.name}. All rights reserved.</span>
-            <span>Crafted with curiosity, creativity &amp; React + GSAP</span>
+            <span>© {PROFILE.footerYear} {PROFILE.name}. All rights reserved.</span>
+            <span>Graphic Design &amp; Branding · India</span>
           </div>
         </footer>
       </main>

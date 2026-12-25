@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -22,7 +23,6 @@ export default function Navbar({ onNavigate }) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
 
-      // Highlight active section
       let current = '';
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
@@ -68,8 +68,8 @@ export default function Navbar({ onNavigate }) {
               A<span>.</span>
             </div>
             <div className="nav-brand-text">
-              <span className="nav-brand-name">Anshu Yadav</span>
-              <span className="nav-brand-sub">Portfolio 2026</span>
+              <span className="nav-brand-name">{PROFILE.name}</span>
+              <span className="nav-brand-sub">Graphic Designer</span>
             </div>
           </a>
 
@@ -88,6 +88,17 @@ export default function Navbar({ onNavigate }) {
           </ul>
 
           <div className="nav-actions">
+            <a
+              href={PROFILE.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="nav-insta-btn"
+              title={`Instagram ${PROFILE.instagramHandle}`}
+              aria-label={`Follow Anshu on Instagram ${PROFILE.instagramHandle}`}
+            >
+              <img src="/images/icons/instagram.svg" alt="Instagram" />
+            </a>
+
             <a
               href="#contact"
               className="nav-hire"
@@ -123,16 +134,27 @@ export default function Navbar({ onNavigate }) {
             {item.label}
           </a>
         ))}
-        <a
-          href="#contact"
-          className="pill-btn pill-btn--solid"
-          style={{ marginTop: 18 }}
-          onClick={(e) => handleLinkClick(e, 'contact')}
-        >
-          <span className="nav-status-dot" aria-hidden="true" />
-          Let&apos;s Work Together
-          <ArrowUpRight size={16} />
-        </a>
+
+        <div style={{ display: 'flex', gap: 12, marginTop: 18, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <a
+            href="#contact"
+            className="pill-btn pill-btn--solid"
+            onClick={(e) => handleLinkClick(e, 'contact')}
+          >
+            <span className="nav-status-dot" aria-hidden="true" />
+            Hire Me
+            <ArrowUpRight size={16} />
+          </a>
+          <a
+            href={PROFILE.instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="pill-btn"
+          >
+            <img src="/images/icons/instagram.svg" alt="" style={{ width: 18, height: 18, borderRadius: 5 }} />
+            {PROFILE.instagramHandle}
+          </a>
+        </div>
       </div>
     </>
   );
