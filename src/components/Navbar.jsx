@@ -123,27 +123,30 @@ export default function Navbar({ onNavigate }) {
       </header>
 
       <div className={`editorial-drawer ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
-        <nav className="editorial-drawer-list" aria-label="Mobile navigation">
-          {NAV_ITEMS.map((item) => (
+        <div className="editorial-drawer-body">
+          <p className="editorial-drawer-kicker">Graphic Designer · India</p>
+          <nav className="editorial-drawer-list" aria-label="Mobile navigation">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`editorial-drawer-item ${activeId === item.id ? 'is-active' : ''}`}
+                onClick={(e) => handleLinkClick(e, item.id)}
+              >
+                <span className="editorial-drawer-text">{item.label}</span>
+                <span className="editorial-drawer-mark" aria-hidden="true">→</span>
+              </a>
+            ))}
             <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`editorial-drawer-item ${activeId === item.id ? 'is-active' : ''}`}
-              onClick={(e) => handleLinkClick(e, item.id)}
+              href="#contact"
+              className={`editorial-drawer-item ${activeId === 'contact' ? 'is-active' : ''}`}
+              onClick={(e) => handleLinkClick(e, 'contact')}
             >
-              <span className="editorial-drawer-num">{item.num}</span>
-              <span className="editorial-drawer-text">{item.label}</span>
+              <span className="editorial-drawer-text">Contact</span>
+              <span className="editorial-drawer-mark" aria-hidden="true">→</span>
             </a>
-          ))}
-          <a
-            href="#contact"
-            className={`editorial-drawer-item ${activeId === 'contact' ? 'is-active' : ''}`}
-            onClick={(e) => handleLinkClick(e, 'contact')}
-          >
-            <span className="editorial-drawer-num">06</span>
-            <span className="editorial-drawer-text">Contact</span>
-          </a>
-        </nav>
+          </nav>
+        </div>
 
         <div className="editorial-drawer-footer">
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>

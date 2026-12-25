@@ -359,14 +359,7 @@ export default function App() {
           <div className="container">
             <div className="about-grid">
               <div className="about-photo-frame reveal-block">
-                <img src="/images/portrait.webp" alt="Portrait of Anshu Yadav, Graphic Designer" />
-                <div className="about-photo-badge">
-                  <span>{PROFILE.name}</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                    <span className="nav-status-dot" aria-hidden="true" />
-                    Available for projects
-                  </span>
-                </div>
+                <img src="/images/portrait.webp" alt="Portrait of Anshu Yadav, Graphic Designer" decoding="async" />
               </div>
 
               <div className="about-copy reveal-block">
@@ -385,11 +378,11 @@ export default function App() {
                   Here you can see some of my latest designs &amp; projects.
                 </p>
 
-                <div className="tool-dock reveal-stagger">
+                <div className="tool-strip reveal-stagger">
                   {PROFILE.tools.map((t) => (
-                    <div key={t.name} className="tool-chip stagger-item">
-                      <img src={t.icon} alt={t.alt} className="real-tool-icon" />
-                      <span>{t.name}</span>
+                    <div key={t.name} className="tool-strip-item stagger-item" title={t.name}>
+                      <img src={t.icon} alt={t.alt} className="real-tool-icon" decoding="async" />
+                      <span className="tool-strip-name">{t.name}</span>
                     </div>
                   ))}
                 </div>
