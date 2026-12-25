@@ -56,17 +56,25 @@ export default function App() {
     setTimeout(() => setCopied(false), 2000);
   }, []);
 
-  // Smooth scrolling via Lenis synced with GSAP ScrollTrigger
+  const handleRevealStart = useCallback(() => {
+    setRevealStarted(true);
+  }, []);
+
+  const handleLoaderDone = useCallback(() => {
+    setLoaderDone(true);
+  }, []);
+
+  // Smooth scrolling via Lenis on desktop only (native hardware scrolling + pinch-zoom on mobile/touch)
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+    if (prefersReduced || isTouch) return;
 
     const lenis = new Lenis({
-      duration: 1.12,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.92,
     });
 
     lenisRef.current = lenis;
@@ -100,53 +108,53 @@ export default function App() {
     }
   }, []);
 
-  // Unhurried hero entrance + ScrollTrigger reveals (starts smoothly as curtain lifts)
+  // Hide hero elements until curtain opens so entrance animation is always crisp & visible
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.set(['.hero-glyph-anim', '.hero-capsule-anim', '.hero-meta-anim'], {
+        opacity: 0,
+      });
+    }, mainRef);
+    return () => ctx.revert();
+  }, []);
+
+  // Unhurried hero entrance + ScrollTrigger reveals (fires right as curtain splits open)
   useEffect(() => {
     if (!revealStarted) return;
 
     const ctx = gsap.context(() => {
-      const isMobile = window.matchMedia('(max-width: 680px)').matches;
-      const scope = isMobile ? '.hero-mobile-only' : '.hero-desktop-only';
-
       const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       heroTl
-        .from(`${scope} .hero-glyph-anim`, {
-          y: 54,
-          opacity: 0,
-          duration: 1.15,
-          stagger: 0.085,
-        })
-        .from(
-          `${scope} .hero-capsule-anim`,
-          {
-            scale: 0.86,
-            opacity: 0,
-            y: 24,
-            duration: 1.0,
-            ease: 'power3.out',
-          },
+        .fromTo(
+          '.hero-glyph-anim',
+          { y: 62, opacity: 0 },
+          { y: 0, opacity: 1, duration: 1.18, stagger: 0.09 }
+        )
+        .fromTo(
+          '.hero-capsule-anim',
+          { scale: 0.85, opacity: 0, y: 26 },
+          { scale: 1, opacity: 1, y: 0, duration: 1.05, ease: 'power3.out' },
           '-=0.72'
         )
-        .from(
-          [`${scope} .hero-meta-anim`, '.hero-scroll-hint'],
-          {
-            y: 18,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.12,
-          },
+        .fromTo(
+          '.hero-meta-anim',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.88, stagger: 0.12 },
           '-=0.68'
         );
 
-      // Gentle ambient float on visible capsule grid
-      gsap.to(`${scope} .hero-capsule-anim`, {
-        y: -7,
-        duration: 3.4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        delay: 1.2,
-      });
+      // Gentle ambient float on capsule grid (desktop only to keep mobile GPU completely idle during zoom)
+      const isDesktop = !window.matchMedia('(pointer: coarse)').matches && window.innerWidth > 768;
+      if (isDesktop) {
+        gsap.to('.hero-capsule-anim', {
+          y: -7,
+          duration: 3.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: 1.2,
+        });
+      }
 
       // Scroll-driven reveal blocks
       gsap.utils.toArray('.reveal-block').forEach((el) => {
@@ -212,16 +220,11 @@ export default function App() {
 
   return (
     <div id="top" ref={mainRef}>
-      {/* Authentic burgundy marbled damask velvet backdrop */}
-      <div className="velvet-backdrop" aria-hidden="true" />
-      <div className="velvet-damask-img" aria-hidden="true" />
-      <div className="velvet-grain" aria-hidden="true" />
-
       {/* ~1.0s Animated Velvet Curtain Loader with unhurried transition */}
       {!loaderDone && (
         <Loader
-          onRevealStart={() => setRevealStarted(true)}
-          onComplete={() => setLoaderDone(true)}
+          onRevealStart={handleRevealStart}
+          onComplete={handleLoaderDone}
         />
       )}
 
@@ -229,14 +232,13 @@ export default function App() {
       <Navbar onNavigate={scrollToSection} />
 
       <main>
-        {/* ================= HERO ================= */}
+        {/* ================= HERO (Same Exact Design — Vertical on Mobile) ================= */}
         <section className="hero" aria-label="Portfolio 2026 cover">
           <div className="hero-bg-script" aria-hidden="true">
             Portfolio
           </div>
 
-          {/* Desktop & Tablet Horizontal Vector Lockup (Exact Behance Cover) */}
-          <div className="hero-composition hero-desktop-only">
+          <div className="hero-composition">
             <h1 className="hero-stage" aria-label="Portfolio 2026 — Anshu Yadav, Graphic Designer">
               <img
                 src="/images/hero/hero-p.svg"
@@ -327,54 +329,12 @@ export default function App() {
                 aria-hidden="true"
               >
                 {CAPSULE_IMAGES.map((src, i) => (
-                  <img key={i} src={src} alt="" draggable={false} />
+                  <img key={i} src={src} alt="" decoding="async" draggable={false} />
                 ))}
               </div>
             </h1>
 
             <p className="hero-tagline hero-meta-anim">
-              {PROFILE.taglineLine1}
-              <br />
-              {PROFILE.taglineLine2}
-            </p>
-          </div>
-
-          {/* Mobile Vertical Editorial Poster Lockup (<= 680px) */}
-          <div className="hero-mobile-only" aria-label="Portfolio 2026 — Anshu Yadav">
-            <div className="hm-top-meta hero-meta-anim">
-              <span>{PROFILE.name}</span>
-              <span className="hm-dot">•</span>
-              <span>{PROFILE.footerYear}</span>
-            </div>
-
-            <div className="hm-word-stack">
-              <div className="hm-row">
-                <img src="/images/hero/hero-p.svg" alt="P" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
-                <img src="/images/hero/hero-o-red.svg" alt="O" className="hm-glyph hm-glyph--red hero-glyph-anim" draggable={false} />
-                <img src="/images/hero/hero-r.svg" alt="R" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
-                <img src="/images/hero/hero-t.svg" alt="T" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
-              </div>
-
-              <div className="hm-row">
-                <img src="/images/hero/hero-f.svg" alt="F" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
-                <img src="/images/hero/hero-o-white.svg" alt="O" className="hm-glyph hm-glyph--white-o hero-glyph-anim" draggable={false} />
-                <div className="hm-l-wrap">
-                  <img src="/images/hero/hero-l.svg" alt="L" className="hm-glyph hm-glyph--tall hero-glyph-anim" draggable={false} />
-                  <span className="hm-vert-tag hero-meta-anim" aria-hidden="true">Portfolio</span>
-                </div>
-                <img src="/images/hero/hero-i.svg" alt="I" className="hm-glyph hm-glyph--i hero-glyph-anim" draggable={false} />
-              </div>
-            </div>
-
-            {/* Real crisp 5x2 horizontal poster capsule */}
-            <div className="hm-capsule hero-capsule-anim" aria-hidden="true">
-              {CAPSULE_IMAGES.map((src, i) => (
-                <img key={i} src={src} alt="" draggable={false} />
-              ))}
-            </div>
-
-            <p className="hm-role hero-meta-anim">{PROFILE.role}</p>
-            <p className="hm-tagline hero-meta-anim">
               {PROFILE.taglineLine1}
               <br />
               {PROFILE.taglineLine2}

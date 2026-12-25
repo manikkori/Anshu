@@ -41,21 +41,29 @@
 }
 
 html {
-  background-color: var(--bg-void);
+  background-color: #120205;
   color: var(--ink-white);
   font-family: var(--font-sans);
-  scroll-behavior: auto; /* handled by Lenis */
+  scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--bg-void);
+  background-color: #120205;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(110, 12, 24, 0.34), transparent 68%),
+    url('/images/damask-bg.webp');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 900px, 980px auto;
   color: var(--ink-white);
   min-height: 100vh;
-  overflow-x: clip;
   position: relative;
+}
+
+main {
+  overflow-x: clip;
 }
 
 ::selection {
@@ -109,39 +117,7 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ---------- Velvet Damask Backdrop Layer (Authentic Tile) ---------- */
-.velvet-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 85% 60% at 50% 10%, rgba(110, 12, 24, 0.36), transparent 68%),
-    radial-gradient(ellipse 70% 55% at 85% 35%, rgba(88, 8, 20, 0.3), transparent 65%),
-    radial-gradient(ellipse 70% 55% at 15% 68%, rgba(82, 8, 18, 0.28), transparent 68%),
-    linear-gradient(180deg, #160205 0%, #1e0307 40%, #130104 75%, #0e0103 100%);
-}
-
-.velvet-damask-img {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background-image: url('/images/damask-bg.webp');
-  background-repeat: repeat;
-  background-size: 980px auto;
-  opacity: 0.55;
-  mix-blend-mode: lighten;
-}
-
-.velvet-grain {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
-}
+/* Backdrop is rendered directly on body for zero-lag mobile zoom & scroll */
 
 /* ---------- Layout Helpers ---------- */
 .container {
@@ -667,7 +643,6 @@ html.lenis body {
   display: block;
   object-fit: contain;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 
 .hero-2026 {
@@ -753,10 +728,6 @@ html.lenis body {
 
 .hero-capsule-grid:hover img {
   transform: scale(1.06);
-}
-
-.hero-mobile-only {
-  display: none;
 }
 
 .hero-tagline {
@@ -2066,132 +2037,58 @@ html.lenis body {
     top: 10px;
     padding-inline: 10px;
   }
-  .navbar {
+  /* Disable heavy blur filters on mobile for zero-lag pinch-zoom & smooth 120Hz scroll */
+  .navbar,
+  .navbar.is-scrolled {
     padding: 8px 10px 8px 14px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(24, 3, 7, 0.94);
+  }
+  .pill-btn,
+  .about-photo-badge {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .mobile-drawer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(16, 2, 5, 0.98);
+  }
+  .lightbox-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(8, 1, 3, 0.96);
   }
   .nav-hire {
     padding: 8px 14px;
     font-size: 0.76rem;
   }
+  /* Exact same desktop PORTFOLIO cover rotated vertically for mobile portrait screens */
   .hero {
-    padding-top: 92px;
-    padding-bottom: 68px;
-  }
-  .hero-desktop-only {
-    display: none;
-  }
-  .hero-mobile-only {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 360px;
-    gap: 14px;
-    text-align: center;
-  }
-  .hm-top-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .hm-dot {
-    color: var(--accent-red);
-  }
-  .hm-word-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    margin-block: 4px;
-  }
-  .hm-row {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-  }
-  .hm-glyph {
-    display: block;
-    object-fit: contain;
-    will-change: transform, opacity;
-  }
-  .hm-glyph--tall {
-    height: clamp(114px, 32vw, 146px);
-    width: auto;
-  }
-  .hm-glyph--red {
-    height: clamp(78px, 22vw, 100px);
-    width: auto;
-    align-self: center;
-  }
-  .hm-glyph--white-o {
-    height: clamp(96px, 27vw, 122px);
-    width: auto;
-    align-self: flex-end;
-  }
-  .hm-glyph--i {
-    height: clamp(114px, 32vw, 146px);
-    width: auto;
-  }
-  .hm-l-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-  }
-  .hm-vert-tag {
-    position: absolute;
-    right: 6px;
-    bottom: 24px;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    font-family: var(--font-sans);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    color: #e01f2f;
-    line-height: 1;
-    pointer-events: none;
-  }
-  .hm-capsule {
-    width: min(312px, 84vw);
-    height: 102px;
-    border-radius: 999px;
+    padding: 86px 0 64px;
+    min-height: 100svh;
     overflow: hidden;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58);
-    margin-top: 6px;
   }
-  .hm-capsule img {
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-    object-fit: cover;
-    display: block;
+  .hero-bg-script {
+    transform: translate(-50%, -50%) rotate(84deg);
+    font-size: clamp(10rem, 48vh, 22rem);
   }
-  .hm-role {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.28rem;
-    color: var(--ink-white);
-    letter-spacing: 0.03em;
-    margin-top: 2px;
+  .hero-composition {
+    width: min(74svh, 580px);
+    max-width: none;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+    transform-origin: center center;
   }
-  .hm-tagline {
-    font-size: 0.88rem;
-    line-height: 1.48;
-    color: var(--ink-muted);
-    max-width: 280px;
+  .hero-tagline {
+    margin-top: 3.2cqi;
+    margin-left: 23.1%;
+    font-size: 2.75cqi;
+    text-align: left;
+  }
+  .hero-scroll-hint {
+    bottom: 14px;
   }
   .info-grid {
     grid-template-columns: 1fr;
