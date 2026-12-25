@@ -1,16 +1,33 @@
-# React + Vite
+# Anshu Yadav — Portfolio 2026
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite portfolio recreating the dark burgundy velvet damask aesthetic of Anshu Yadav's **Portfolio 2026 — Graphic Designer & Branding**, enhanced with:
 
-Currently, two official plugins are available:
+- **0.7s animated velvet curtain loader** (`src/components/Loader.jsx`)
+- **Theme-matched floating glass navbar** with live scroll progress hairline, active section tracking, and responsive mobile drawer (`src/components/Navbar.jsx`)
+- **GSAP + ScrollTrigger** entrance, stagger, filter, and parallax animations
+- **Lenis** smooth scrolling synced with GSAP
+- **Interactive poster category filter** (`All`, `Automotive`, `Y2K Editorial`, `Cultural`, `Metaphoric`) + keyboard-accessible **Lightbox modal**
+- **Interactive social media carousels** (`Aurify Marketing` & `Career Thirst`) with `Grid` and `Swipe Deck` modes
+- **One-click email copy**, WhatsApp, and Behance links
+- **70 optimized local WebP assets** (3.82 MB total) ready for instant CDN caching on Vercel
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local Development
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Production Build
 
-## Expanding the Oxlint configuration
+```bash
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Deploy to Vercel
+
+1. Push this repository to GitHub / GitLab / Bitbucket.
+2. Import the repository on [Vercel](https://vercel.com/new).
+3. Vercel auto-detects **Vite** using the included `vercel.json` (`buildCommand: npm run build`, `outputDirectory: dist`).
+4. Click **Deploy**.

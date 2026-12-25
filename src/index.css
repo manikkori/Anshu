@@ -116,11 +116,11 @@ html.lenis body {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(112, 8, 22, 0.38), transparent 68%),
-    radial-gradient(ellipse 65% 50% at 85% 32%, rgba(92, 6, 18, 0.3), transparent 65%),
-    radial-gradient(ellipse 70% 55% at 15% 68%, rgba(86, 6, 16, 0.28), transparent 68%),
-    radial-gradient(ellipse 75% 50% at 55% 100%, rgba(105, 9, 22, 0.32), transparent 68%),
-    linear-gradient(180deg, #0d0103 0%, #190206 38%, #100104 72%, #0a0102 100%);
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(145, 14, 30, 0.52), transparent 68%),
+    radial-gradient(ellipse 68% 54% at 88% 30%, rgba(120, 10, 24, 0.42), transparent 65%),
+    radial-gradient(ellipse 72% 58% at 12% 68%, rgba(112, 8, 22, 0.4), transparent 68%),
+    radial-gradient(ellipse 78% 52% at 55% 100%, rgba(132, 12, 28, 0.45), transparent 68%),
+    linear-gradient(180deg, #160205 0%, #260409 36%, #180206 72%, #110104 100%);
 }
 
 .velvet-pattern {
@@ -128,7 +128,7 @@ html.lenis body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.42;
+  opacity: 0.62;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cdefs%3E%3CradialGradient id='w1' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23560712' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%230d0103' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M-20,60 C40,10 90,110 150,55 C210,0 265,120 340,65 C370,40 390,90 380,140 C310,115 270,195 190,150 C120,110 80,210 -10,165 Z' fill='url(%23w1)'/%3E%3Cpath d='M10,250 C70,195 130,305 205,245 C270,190 315,295 375,250 C395,295 350,360 280,335 C215,310 165,375 95,330 C45,298 10,350 -20,310 Z' fill='url(%23w1)'/%3E%3Cpath d='M120,10 C150,45 145,95 100,115 C65,130 50,80 75,55 C95,35 135,55 118,88' fill='none' stroke='%23470610' stroke-width='10' stroke-linecap='round' opacity='0.36'/%3E%3Cpath d='M250,150 C305,175 295,250 240,260 C195,268 185,205 225,185 C265,165 295,220 250,240' fill='none' stroke='%23590814' stroke-width='12' stroke-linecap='round' opacity='0.32'/%3E%3Cpath d='M45,195 C85,165 130,190 115,240 C102,285 45,290 32,245' fill='none' stroke='%233d050c' stroke-width='8' stroke-linecap='round' opacity='0.34'/%3E%3Cpath d='M290,15 C325,55 315,105 270,120 C235,132 225,75 262,55' fill='none' stroke='%23440610' stroke-width='9' stroke-linecap='round' opacity='0.3'/%3E%3C/svg%3E");
   background-size: 460px 460px;
   mix-blend-mode: screen;
@@ -436,18 +436,24 @@ html.lenis body {
   height: 34px;
   border-radius: 50%;
   background: linear-gradient(135deg, #3c060e, #120104);
-  border: 1px solid rgba(255, 23, 36, 0.4);
-  display: grid;
-  place-items: center;
+  border: 1px solid rgba(255, 23, 36, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: -0.02em;
   color: var(--ink-white);
+  flex-shrink: 0;
 }
 
 .nav-monogram span {
   color: var(--accent-red);
+  display: inline;
+  line-height: 1;
 }
 
 .nav-brand-text {
@@ -615,8 +621,10 @@ html.lenis body {
   left: 50%;
   transform: translate(-50%, -44%) rotate(-8deg);
   font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
   font-size: clamp(9rem, 26vw, 22rem);
-  color: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.055);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -625,22 +633,22 @@ html.lenis body {
 .hero-wordmark-wrap {
   position: relative;
   display: inline-flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   gap: 0;
   max-width: 100%;
-  line-height: 0.8;
+  padding-top: clamp(26px, 3vw, 40px);
 }
 
 .hero-wordmark {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(4.2rem, 16.5vw, 15.6rem);
-  letter-spacing: -0.02em;
-  line-height: 0.82;
+  font-size: clamp(3.9rem, 15.2vw, 14.2rem);
+  letter-spacing: 0.012em;
+  line-height: 0.9;
   color: var(--ink-white);
   position: relative;
 }
@@ -649,14 +657,15 @@ html.lenis body {
   display: inline-block;
   position: relative;
   will-change: transform, opacity;
+  line-height: 0.9;
 }
 
 .hero-letter--red {
   color: var(--accent-red);
-  font-size: 0.62em;
-  vertical-align: middle;
-  transform: translateY(-0.1em);
-  margin-inline: 0.01em;
+  font-size: 0.6em;
+  line-height: 0.86;
+  display: inline-block;
+  margin-inline: 0.02em;
 }
 
 .hero-slot-red {
@@ -664,37 +673,42 @@ html.lenis body {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  line-height: 0.78;
+  justify-content: space-between;
+  align-self: stretch;
+  padding-block: clamp(4px, 0.55vw, 10px);
+  margin-inline: clamp(1px, 0.25vw, 5px);
 }
 
 .hero-slot-meta {
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: clamp(0.55rem, 1.05vw, 0.98rem);
-  line-height: 1.15;
-  letter-spacing: 0.03em;
+  font-weight: 500;
+  font-size: clamp(0.5rem, 0.98vw, 0.92rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   color: var(--ink-soft);
   text-align: center;
   white-space: nowrap;
 }
 
 .hero-slot-meta--top {
-  margin-bottom: clamp(4px, 0.8vw, 12px);
+  margin-bottom: clamp(4px, 0.6vw, 10px);
 }
 
 .hero-slot-meta--bottom {
-  margin-top: clamp(4px, 0.8vw, 10px);
+  margin-top: clamp(4px, 0.6vw, 10px);
 }
 
 .hero-author-meta {
   position: absolute;
-  top: clamp(-6px, -0.5vw, 4px);
-  left: 61%;
+  bottom: calc(100% + clamp(8px, 1vw, 14px));
+  left: 50%;
+  transform: translateX(-50%);
   font-family: var(--font-sans);
-  font-size: clamp(0.55rem, 1.05vw, 0.98rem);
+  font-weight: 500;
+  font-size: clamp(0.58rem, 1.02vw, 0.94rem);
   line-height: 1.15;
-  text-align: left;
+  letter-spacing: 0.04em;
+  text-align: center;
   color: var(--ink-soft);
   white-space: nowrap;
 }
@@ -703,25 +717,25 @@ html.lenis body {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: var(--font-serif);
-  font-size: clamp(0.55rem, 0.9vw, 0.85rem);
-  letter-spacing: 0.06em;
+  font-size: clamp(0.52rem, 0.88vw, 0.82rem);
+  letter-spacing: 0.08em;
   color: var(--accent-script);
-  margin-inline: clamp(2px, 0.35vw, 6px);
+  margin-inline: clamp(3px, 0.45vw, 8px);
   align-self: flex-end;
-  padding-bottom: clamp(6px, 1.1vw, 18px);
+  padding-bottom: clamp(8px, 1.1vw, 18px);
 }
 
 .hero-capsule {
-  width: clamp(44px, 8.8vw, 122px);
-  height: clamp(92px, 18.8vw, 256px);
+  width: clamp(46px, 8.2vw, 114px);
+  height: clamp(84px, 15.8vw, 214px);
   border-radius: 999px;
   overflow: hidden;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(5, 1fr);
   gap: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
   flex-shrink: 0;
   margin-left: clamp(2px, 0.45vw, 8px);
   align-self: center;
@@ -806,11 +820,12 @@ html.lenis body {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  transform: scale(1.03);
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about-photo-frame:hover img {
-  transform: scale(1.035);
+  transform: scale(1.06);
 }
 
 .about-photo-badge {
@@ -855,13 +870,14 @@ html.lenis body {
 
 .about-hello {
   position: absolute;
-  right: -28px;
-  bottom: -22px;
+  right: -44px;
+  bottom: -36px;
   font-family: var(--font-script);
   font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-  color: var(--ink-soft);
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
-  transform: rotate(-4deg);
+  color: var(--accent-script);
+  text-shadow: 0 4px 18px rgba(10, 1, 3, 0.95), 0 0 24px rgba(223, 30, 48, 0.25);
+  transform: rotate(-5deg);
+  white-space: nowrap;
 }
 
 .about-intro {
@@ -1277,6 +1293,7 @@ html.lenis body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.03);
 }
 
 .logo-meta {
@@ -1552,11 +1569,12 @@ html.lenis body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.02);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .poster-card:hover img {
-  transform: scale(1.05);
+  transform: scale(1.07);
 }
 
 .poster-overlay {
@@ -1811,8 +1829,8 @@ html.lenis body {
 
 .thank-side-meta-bottom {
   position: absolute;
-  bottom: -22px;
-  left: 6px;
+  bottom: -30px;
+  left: 4px;
   font-size: clamp(0.75rem, 1.25vw, 1rem);
   color: var(--ink-soft);
 }
@@ -1979,7 +1997,7 @@ html.lenis body {
   }
   .about-hello {
     right: -12px;
-    bottom: -16px;
+    bottom: -28px;
   }
   .logo-pair {
     grid-template-columns: 1fr;
@@ -2015,8 +2033,9 @@ html.lenis body {
     padding-top: 108px;
   }
   .hero-author-meta {
-    left: 59%;
-    top: -14px;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    top: auto;
   }
   .info-grid {
     grid-template-columns: 1fr;
