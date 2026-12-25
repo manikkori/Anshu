@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_ITEMS = [
-  { id: 'about', label: 'About' },
-  { id: 'logos', label: 'Logos' },
-  { id: 'branding', label: 'Branding' },
-  { id: 'posters', label: 'Posters' },
-  { id: 'carousels', label: 'Carousels' },
+  { id: 'about', label: 'About', num: '01' },
+  { id: 'logos', label: 'Logos', num: '02' },
+  { id: 'branding', label: 'Branding', num: '03' },
+  { id: 'posters', label: 'Posters', num: '04' },
+  { id: 'carousels', label: 'Carousels', num: '05' },
 ];
 
 export default function Navbar({ onNavigate }) {
@@ -19,7 +18,7 @@ export default function Navbar({ onNavigate }) {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 40);
+      setScrolled(y > 36);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
 
@@ -32,6 +31,9 @@ export default function Navbar({ onNavigate }) {
             current = item.id;
           }
         }
+      }
+      if (y + window.innerHeight >= document.documentElement.scrollHeight - 80) {
+        current = 'contact';
       }
       setActiveId(current);
     };
@@ -56,29 +58,24 @@ export default function Navbar({ onNavigate }) {
 
   return (
     <>
-      <header className="nav-wrap">
-        <nav className={`navbar ${scrolled ? 'is-scrolled' : ''}`} aria-label="Primary navigation">
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
+        <nav className="site-nav" aria-label="Primary navigation">
           <a
             href="#top"
-            className="nav-brand"
+            className="site-wordmark"
             onClick={(e) => handleLinkClick(e, 'top')}
             aria-label="Anshu Yadav Home"
           >
-            <div className="nav-monogram">
-              A<span>.</span>
-            </div>
-            <div className="nav-brand-text">
-              <span className="nav-brand-name">{PROFILE.name}</span>
-              <span className="nav-brand-sub">Graphic Designer</span>
-            </div>
+            {PROFILE.name}
+            <span className="site-wordmark-dot" aria-hidden="true">.</span>
           </a>
 
-          <ul className="nav-links">
+          <ul className="site-nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className={`nav-link ${activeId === item.id ? 'is-active' : ''}`}
+                  className={`site-nav-link ${activeId === item.id ? 'is-active' : ''}`}
                   onClick={(e) => handleLinkClick(e, item.id)}
                 >
                   {item.label}
@@ -87,71 +84,70 @@ export default function Navbar({ onNavigate }) {
             ))}
           </ul>
 
-          <div className="nav-actions">
+          <div className="site-nav-right">
             <a
               href={PROFILE.instagramUrl}
               target="_blank"
               rel="noreferrer"
-              className="nav-insta-btn"
-              title={`Instagram ${PROFILE.instagramHandle}`}
-              aria-label={`Follow Anshu on Instagram ${PROFILE.instagramHandle}`}
+              className="site-nav-meta"
+              aria-label={`Instagram ${PROFILE.instagramHandle}`}
             >
-              <img src="/images/icons/instagram.svg" alt="Instagram" />
+              IG
             </a>
-
+            <span className="site-nav-sep" aria-hidden="true">/</span>
             <a
               href="#contact"
-              className="nav-hire"
+              className={`site-nav-contact ${activeId === 'contact' ? 'is-active' : ''}`}
               onClick={(e) => handleLinkClick(e, 'contact')}
             >
-              <span className="nav-status-dot" aria-hidden="true" />
-              <span>Hire Me</span>
-              <ArrowUpRight size={14} />
+              Contact
             </a>
-
-            <button
-              type="button"
-              className="nav-burger"
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              {menuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
           </div>
 
-          <div className="nav-progress" style={{ width: `${progress}%` }} aria-hidden="true" />
+          <button
+            type="button"
+            className={`site-menu-toggle ${menuOpen ? 'is-open' : ''}`}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span className="site-menu-label">{menuOpen ? 'Close' : 'Menu'}</span>
+            <span className="site-menu-lines" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+          </button>
         </nav>
+
+        <div className="site-scroll-line" style={{ width: `${progress}%` }} aria-hidden="true" />
       </header>
 
-      <div className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
-        {NAV_ITEMS.map((item) => (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            className="mobile-drawer-link"
-            onClick={(e) => handleLinkClick(e, item.id)}
-          >
-            {item.label}
-          </a>
-        ))}
-
-        <div style={{ display: 'flex', gap: 12, marginTop: 18, flexWrap: 'wrap', justifyContent: 'center' }}>
+      <div className={`editorial-drawer ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
+        <nav className="editorial-drawer-list" aria-label="Mobile navigation">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`editorial-drawer-item ${activeId === item.id ? 'is-active' : ''}`}
+              onClick={(e) => handleLinkClick(e, item.id)}
+            >
+              <span className="editorial-drawer-num">{item.num}</span>
+              <span className="editorial-drawer-text">{item.label}</span>
+            </a>
+          ))}
           <a
             href="#contact"
-            className="pill-btn pill-btn--solid"
+            className={`editorial-drawer-item ${activeId === 'contact' ? 'is-active' : ''}`}
             onClick={(e) => handleLinkClick(e, 'contact')}
           >
-            <span className="nav-status-dot" aria-hidden="true" />
-            Hire Me
-            <ArrowUpRight size={16} />
+            <span className="editorial-drawer-num">06</span>
+            <span className="editorial-drawer-text">Contact</span>
           </a>
-          <a
-            href={PROFILE.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="pill-btn"
-          >
-            <img src="/images/icons/instagram.svg" alt="" style={{ width: 18, height: 18, borderRadius: 5 }} />
+        </nav>
+
+        <div className="editorial-drawer-footer">
+          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+          <a href={PROFILE.instagramUrl} target="_blank" rel="noreferrer">
             {PROFILE.instagramHandle}
           </a>
         </div>
