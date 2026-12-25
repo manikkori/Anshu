@@ -41,7 +41,7 @@ export const PROFILE = {
     { name: 'Photoshop', icon: '/images/icons/photoshop.svg', alt: 'Adobe Photoshop logo' },
     { name: 'Illustrator', icon: '/images/icons/illustrator.svg', alt: 'Adobe Illustrator logo' },
     { name: 'Figma', icon: '/images/icons/figma-badge.svg', alt: 'Figma logo' },
-    { name: 'CorelDRAW', icon: '/images/icons/coreldraw-x7.webp', alt: 'CorelDRAW X7 logo' },
+    { name: 'CorelDRAW', icon: '/images/icons/coreldraw.webp', alt: 'CorelDRAW logo' },
   ],
   contacts: [
     {
